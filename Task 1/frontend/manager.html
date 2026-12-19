@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BDM Beat - Manager</title><link rel="stylesheet" href="/style.css"></head><body>
+<header><h1>Manager view</h1><a href="/">BDM app</a></header><div id="demo"></div><main class="wide" id="m">Loading...</main>
+<script src="/config.js"></script>
+<script>
+const API_BASE=window.API_BASE||'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=v=>v>=1e5?'\u20b9'+(v/1e5).toFixed(1)+'L':v>=1e3?'\u20b9'+Math.round(v/1e3)+'K':'\u20b9'+Math.round(v);
+fetch(API_BASE+'/api/manager?days=7').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{
+ if(d.demo)document.getElementById('demo').innerHTML='<div class="demo">DEMO DATA: visits below are synthetic (SEED_DEMO=1). Real visits appear as BDMs log them.</div>';
+ const pct=(a,b)=>b?Math.round(100*a/b)+'%':'-';
+ document.getElementById('m').innerHTML=`<div class="card"><b>Last ${d.days} days</b> - ${d.total_visits} visits logged. Billing as of ${esc(d.asof)}.
+ <p class="mute">Verified = GPS at the shop (or owner code for shops that share a wall). It shows where the BDM was and for how long, not whether the conversation was any good - read it next to checklist completion and the blockers raised.</p></div>
+ <div class="card" style="overflow:auto"><table><tr><th>BDM</th><th>Visits</th><th>Verified</th><th>Avg min</th><th>Checklist done</th><th>Beat covered</th><th>Collected</th><th>Orders</th><th>At-risk shops</th><th>Not visited 30d</th><th>Top blockers</th></tr>
+ ${d.bdms.map(b=>`<tr><td><b>${esc(b.name)}</b><br><span class="mute">${esc(b.territory)}, ${b.outlets} shops</span></td><td>${b.visits}</td><td>${pct(b.verified,b.visits)}</td><td>${b.avg_minutes??'-'}</td><td>${b.checklist_pct==null?'-':b.checklist_pct+'%'}</td><td>${b.plan_done}/${b.plan_total}</td><td>${inr(b.collected)}</td><td>${inr(b.orders)}</td>
+ <td>${b.quiet} quiet, ${b.slipping} slipping<br><span class="mute">${inr(b.monthly_value_at_risk)}/month at stake</span></td><td class="${b.at_risk_untouched?'bad':''}">${b.at_risk_untouched}</td><td>${b.top_blockers.map(x=>esc(x[0])+' ('+x[1]+')').join('<br>')}</td></tr>`).join('')}</table></div>
+ <div class="card" style="overflow:auto"><b>Visits that need a look</b><table><tr><th>When</th><th>BDM</th><th>Shop</th><th>Min</th><th>Metres off</th><th>Flags</th></tr>
+ ${d.flagged.map(r=>`<tr><td>${esc(r.started_at.slice(0,16).replace('T',' '))}</td><td>${esc(r.bdm)}</td><td>${esc(r.outlet)}</td><td>${r.minutes}</td><td>${r.dist_m??'-'}</td><td>${esc(r.flags.replace(/_/g,' ').replace(/,/g,', '))}</td></tr>`).join('')||'<tr><td colspan=6>Nothing flagged.</td></tr>'}</table></div>`;
+}).catch(err=>{
+ document.getElementById('m').innerHTML=`<div class="card err"><b>Could not reach backend API</b><p class="mute">${esc(err.message)}. Make sure the Vercel backend URL is set in <code>config.js</code> (or the local backend is running on port 8000).</p></div>`;
+});
+</script></body></html>

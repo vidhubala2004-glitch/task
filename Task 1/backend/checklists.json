@@ -1,0 +1,34 @@
+{
+  "reasons": ["Price / margin", "Stock not available", "Customer demand is low", "Cash flow / payment pressure",
+              "Switched to another distributor", "Shop closed or shifting", "Owner not available", "Other"],
+  "types": {
+    "General Trade": [
+      {"id": "review", "kind": "check", "text": "Walk the owner through this month against last month"},
+      {"id": "stock", "kind": "check", "text": "Check shelf stock of the fastest-selling models"},
+      {"id": "blocker", "kind": "blocker", "text": "Find out what is holding orders back"},
+      {"id": "action", "kind": "action", "text": "Agree one thing we will do to help"},
+      {"id": "money", "kind": "money", "text": "Collect what is due and take the next order"}
+    ],
+    "Premium Reseller": [
+      {"id": "review", "kind": "check", "text": "Walk the owner through this month against last month"},
+      {"id": "display", "kind": "check", "text": "Check demo units and display match the latest launch"},
+      {"id": "blocker", "kind": "blocker", "text": "Find out what is holding orders back"},
+      {"id": "action", "kind": "action", "text": "Agree one thing we will do to help"},
+      {"id": "money", "kind": "money", "text": "Collect what is due and take the next order"}
+    ],
+    "Mobile Specialist": [
+      {"id": "review", "kind": "check", "text": "Walk the owner through this month against last month"},
+      {"id": "offers", "kind": "check", "text": "Check finance / EMI offers and accessories are on display"},
+      {"id": "blocker", "kind": "blocker", "text": "Find out what is holding orders back"},
+      {"id": "action", "kind": "action", "text": "Agree one thing we will do to help"},
+      {"id": "money", "kind": "money", "text": "Collect what is due and take the next order"}
+    ],
+    "Multi-Yard": [
+      {"id": "review", "kind": "check", "text": "Go through this month against last month, yard by yard"},
+      {"id": "alloc", "kind": "check", "text": "Confirm which yards hold stock and which are short"},
+      {"id": "blocker", "kind": "blocker", "text": "Find out what is holding orders back"},
+      {"id": "action", "kind": "action", "text": "Agree one thing we will do to help"},
+      {"id": "money", "kind": "money", "text": "Collect what is due and take the next order"}
+    ]
+  }
+}

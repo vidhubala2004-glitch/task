@@ -1,0 +1,16 @@
+[build]
+  publish = "."
+
+# Clean route for the Manager dashboard (/manager -> /manager.html)
+[[redirects]]
+  from = "/manager"
+  to = "/manager.html"
+  status = 200
+
+# Optional: Uncomment below after deploying backend to Vercel if you prefer
+# Netlify reverse-proxying `/api/*` instead of setting `PRODUCTION_API_URL` in `config.js`.
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://YOUR-BACKEND.vercel.app/api/:splat"
+#   status = 200
+#   force = true
